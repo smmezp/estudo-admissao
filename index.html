@@ -71,7 +71,7 @@ function questoes(el,qs,fim){
 function inicio(){
   const item=t=>`<li class="${feitos.includes(t.id)?'feito':''}"><button data-id="${t.id}"><span class="ck">${feitos.includes(t.id)?'✓':''}</span><span><b>${t.t}</b><small class="${t.m}">${t.m}</small></span><em>${t.min} min</em></button></li>`;
   const prox=TOPICOS.find(t=>!feitos.includes(t.id));
-  app.innerHTML=`<h1>Revisão para a prova de admissão</h1><p>1ª série do Ensino Médio. Siga a ordem: o que rende mais pontos vem primeiro. Se faltar tempo, pule os últimos.</p>
+  app.innerHTML=`<h1>Revisão para a prova de admissão</h1><p>1ª série do Ensino Médio. Siga a ordem. Os 7 primeiros temas levam cerca de 60 min; faça os outros se sobrar tempo.</p>
   <div class="row">${prox?`<button class="pri" data-id="${prox.id}">${feitos.length?'Continuar':'Começar'}: ${prox.t}</button>`:'<button class="pri" id="s2">Fazer o simulado</button>'}</div>
   <ol class="lista">${TOPICOS.map(item).join('')}</ol>
   <h2>Pouco tempo?</h2><p>Leia só os resumos de redação, 2º grau, Pitágoras e porcentagem. Depois faça o simulado.</p>
