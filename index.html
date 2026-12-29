@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Revisão para a prova de admissão</title>
+<meta name="description" content="Resumos e questões de Português e Matemática para a 1ª série do Ensino Médio.">
+<style>
+:root{color-scheme:light dark;--bg:#f6f8fa;--card:#fff;--tx:#17222d;--mut:#556270;--ln:#d5dde4;--mat:#0b63a5;--por:#a3421a;--ok:#17713f;--no:#b3261e;--soft:#e9f1f8}
+@media(prefers-color-scheme:dark){:root{--bg:#10171e;--card:#19232d;--tx:#e8eef3;--mut:#a3b1be;--ln:#30404e;--mat:#7cbcf0;--por:#f0a27e;--ok:#74d29c;--no:#ff9a92;--soft:#22313e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main,.bar{max-width:760px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--ln)}
+.bar{display:flex;gap:8px;align-items:center;min-height:56px}
+.bar span{margin-left:auto;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+h1{font-size:28px;line-height:1.2;margin:28px 0 8px;text-wrap:balance}h2{font-size:21px;margin:32px 0 10px}h3{font-size:17px;margin:24px 0 6px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--ln);background:var(--card);border-radius:8px;padding:9px 14px;min-height:44px}
+button:hover{border-color:var(--mat)}:focus-visible{outline:3px solid var(--mat);outline-offset:2px}
+.pri{background:var(--mat);border-color:var(--mat);color:var(--card);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.lista{list-style:none;padding:0;margin:0;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.lista li+li{border-top:1px solid var(--ln)}
+.lista button{display:flex;width:100%;border:0;border-radius:0;text-align:left;gap:12px;align-items:center;padding:12px 14px}
+.lista button:hover{background:var(--soft)}
+.lista b{display:block;font-weight:600;line-height:1.35}.lista small{color:var(--mut);font-size:14px}
+.lista em{margin-left:auto;font-style:normal;white-space:nowrap;color:var(--mut);font-size:14px}
+.ck{width:22px;height:22px;flex:none;border:2px solid var(--ln);border-radius:50%;display:grid;place-items:center;font-size:13px}
+.feito .ck{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.Matemática{color:var(--mat)!important}.Português{color:var(--por)!important}
+.f{background:var(--soft);border-radius:8px;padding:12px 14px;margin:12px 0;font-weight:600;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--ln)}
+blockquote{margin:12px 0;padding:4px 16px;background:var(--card);border:1px solid var(--ln);border-radius:8px}
+u{text-decoration-color:var(--mut);text-underline-offset:3px}
+.dica{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:12px 14px}
+ul,ol{padding-left:22px}li{margin:5px 0}
+svg{display:block;width:100%;max-width:420px;margin:16px 0}svg text{fill:var(--tx);font-size:13px}
+.fill{fill:var(--soft);stroke:var(--mat);stroke-width:2}.ln,.ax{fill:none;stroke:var(--mut);stroke-width:1.5}.hot{stroke:var(--mat);stroke-width:3}.dot,.b2{fill:var(--por)}.b1{fill:var(--mat)}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:16px;margin:14px 0}
+.q p{margin:0 0 12px}.q button{display:block;width:100%;text-align:left;margin:8px 0;font-weight:400}
+.q button:disabled{cursor:default;opacity:1}.q .certa{border:2px solid var(--ok);color:var(--ok)}.q .errada{border:2px solid var(--no);color:var(--no)}
+.q .exp{margin:12px 0 0}
+footer{color:var(--mut);font-size:14px;padding:32px 0}
+</style>
+</head>
+<body>
+<header><div class="bar"><button id="ini">Início</button><button id="simb">Simulado</button><span id="prog"></span></div></header>
+<main id="app"></main>
+<script src="data.js"></script>
+<script>
+const app=document.getElementById('app'),$=s=>app.querySelector(s);
+let feitos=[];try{feitos=JSON.parse(localStorage.feitos||'[]')}catch(e){}
+const salvar=()=>{try{localStorage.feitos=JSON.stringify(feitos)}catch(e){}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const prog=()=>document.getElementById('prog').textContent=`${feitos.length} de ${TOPICOS.length} feitos`;
+function questoes(el,qs,fim){
+  let certas=0,n=0;
+  qs.forEach(([p,ops,exp],i)=>{
+    const d=document.createElement('div');d.className='q';
+    const t=document.createElement('p');t.innerHTML=`<b>${i+1}.</b> ${p}`;d.append(t);
+    const bs=mix(ops).map(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{
+      const ok=o===ops[0];n++;if(ok)certas++;
+      bs.forEach(x=>{x.disabled=true;if(x.textContent===ops[0])x.classList.add('certa')});
+      if(!ok)b.classList.add('errada');
+      const e=document.createElement('p');e.className='exp';e.setAttribute('role','status');e.innerHTML=`<b>${ok?'Certo.':'Errado.'}</b> ${exp}`;d.append(e);
+      if(n===qs.length&&fim)fim(certas,n)};d.append(b);return b});
+    el.append(d)});
+}
+function inicio(){
+  const item=t=>`<li class="${feitos.includes(t.id)?'feito':''}"><button data-id="${t.id}"><span class="ck">${feitos.includes(t.id)?'✓':''}</span><span><b>${t.t}</b><small class="${t.m}">${t.m}</small></span><em>${t.min} min</em></button></li>`;
+  const prox=TOPICOS.find(t=>!feitos.includes(t.id));
+  app.innerHTML=`<h1>Revisão para a prova de admissão</h1><p>1ª série do Ensino Médio. Siga a ordem: o que rende mais pontos vem primeiro. Se faltar tempo, pule os últimos.</p>
+  <div class="row">${prox?`<button class="pri" data-id="${prox.id}">${feitos.length?'Continuar':'Começar'}: ${prox.t}</button>`:'<button class="pri" id="s2">Fazer o simulado</button>'}</div>
+  <ol class="lista">${TOPICOS.map(item).join('')}</ol>
+  <h2>Pouco tempo?</h2><p>Leia só os resumos de redação, 2º grau, Pitágoras e porcentagem. Depois faça o simulado.</p>
+  <footer>O progresso fica salvo só neste aparelho.</footer>`;
+  app.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>location.hash=b.dataset.id);
+  if($('#s2'))$('#s2').onclick=()=>location.hash='simulado';
+}
+function topico(t){
+  const i=TOPICOS.indexOf(t),p=TOPICOS[i+1];
+  app.innerHTML=`<h1>${t.t}</h1><small class="${t.m}">${t.m}, ${t.min} min</small>${t.h}<h2>Teste rápido</h2><div id="qs"></div>
+  <div class="row"><button class="pri" id="ok">${p?'Feito, ir para: '+p.t:'Feito, voltar ao início'}</button></div>`;
+  questoes($('#qs'),t.q);
+  $('#ok').onclick=()=>{if(!feitos.includes(t.id))feitos.push(t.id);salvar();location.hash=p?p.id:''};
+}
+function simulado(){
+  app.innerHTML=`<h1>Simulado</h1><p>12 questões sorteadas: 6 de Matemática e 6 de Português.</p><div id="qs"></div><div id="res" role="status"></div><div class="row"><button class="pri" id="novo">Sortear outras</button></div>`;
+  const pega=m=>mix(TOPICOS.filter(t=>t.m===m).flatMap(t=>t.q)).slice(0,6);
+  questoes($('#qs'),[...pega('Matemática'),...pega('Português')],(c,n)=>$('#res').innerHTML=`<h2>Você acertou ${c} de ${n}</h2><p>Releia a explicação das que errou e volte ao resumo desses temas.</p>`);
+  $('#novo').onclick=()=>{simulado();scrollTo(0,0)};
+}
+function rota(){const h=location.hash.slice(1),t=TOPICOS.find(t=>t.id===h);t?topico(t):h==='simulado'?simulado():inicio();prog();scrollTo(0,0)}
+document.getElementById('ini').onclick=()=>location.hash='';
+document.getElementById('simb').onclick=()=>location.hash='simulado';
+addEventListener('hashchange',rota);rota();
+</script>
+</body>
+</html>
